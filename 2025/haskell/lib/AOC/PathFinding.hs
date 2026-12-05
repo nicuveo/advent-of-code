@@ -146,7 +146,7 @@ costSoFar
   => PFState a  -- ^ the pathfinder's state
   -> a          -- ^ the node
   -> Maybe Int
-costSoFar state x = snd <$> pfNodeInfo state !? x
+costSoFar s x = snd <$> pfNodeInfo s !? x
 
 -- | Returns whether we found a path, or a lack thereof. In practice,
 -- that means that there are no more points to process.
