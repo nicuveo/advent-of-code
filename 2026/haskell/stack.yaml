@@ -1,0 +1,8 @@
+resolver: lts-24.23
+
+packages:
+  - .
+
+extra-deps:
+  - ../../../graphwiz
+  - sbv-10.12
