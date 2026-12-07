@@ -4,34 +4,53 @@ import "this" Prelude
 
 import AOC
 
-import Text.Parsec
-import Text.Parsec.Char
+import Data.HashSet   qualified as Set
+import Data.List      qualified as List
 
 
-type Input = String
+type Input = [Point]
 
 parseInput :: String -> Input
-parseInput = parseLinesWith line
-  where line = undefined
+parseInput i = do
+  (y, l) <- zip [0..] $ lines i
+  (x, c) <- zip [0..] l
+  guard $ c == '#'
+  pure $ Point x y
 
 
 part1 :: Input -> Int
-part1 = undefined
+part1 trees = sum do
+  (firstTree:otherTrees) <- List.tails trees
+  secondTree <- otherTrees
+  guard $ px secondTree == px firstTree
+  let
+    dx = px secondTree - px firstTree
+    dy = py secondTree - py firstTree
+    thirdTree  = firstTree + Point (-dy) dx
+    fourthTree = thirdTree + Point dx dy
+  pure $ fromEnum $ Set.member thirdTree treeSet && Set.member fourthTree treeSet
+  where
+    treeSet = Set.fromList trees
 
 part2 :: Input -> Int
-part2 = undefined
+part2 trees = sum do
+  (firstTree:otherTrees) <- List.tails trees
+  secondTree <- otherTrees
+  guard $ px secondTree > px firstTree
+  let
+    dx = px secondTree - px firstTree
+    dy = py secondTree - py firstTree
+    thirdTree  = firstTree + Point (-dy) dx
+    fourthTree = thirdTree + Point dx dy
+  pure $ fromEnum $ Set.member thirdTree treeSet && Set.member fourthTree treeSet
+  where
+    treeSet = Set.fromList trees
 
 
-example :: String
-example = ""
-
-main :: String -> IO ()
-main rawData = do
-  let testInput = parseInput example
-      realInput = parseInput rawData
+run :: String -> IO ()
+run rawData = do
+  let realInput = parseInput rawData
   putStrLn "# Part 1"
-  print $ part1 testInput
   print $ part1 realInput
   putStrLn "# Part 2"
-  print $ part2 testInput
   print $ part2 realInput

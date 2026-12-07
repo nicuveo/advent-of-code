@@ -38,7 +38,7 @@ newtype RangeSet a = RangeSet (S.Set (Range a))
   deriving (Show, Eq, Ord)
 
 empty :: RangeSet a
-empty = RangeSet $ S.empty
+empty = RangeSet S.empty
 
 singleton :: Range a -> RangeSet a
 singleton = RangeSet . S.singleton

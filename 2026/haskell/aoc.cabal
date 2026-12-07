@@ -1,6 +1,6 @@
 cabal-version: 1.12
 
--- This file has been generated from package.yaml by hpack version 0.37.0.
+-- This file has been generated from package.yaml by hpack version 0.39.1.
 --
 -- see: https://github.com/sol/hpack
 
@@ -94,12 +94,10 @@ executable aoc
   main-is: Main.hs
   other-modules:
       Day01
-      Day01TypeLevel
       Day02
       Day03
       Day04
       Day05
-      Day05TypeLevel
       Day06
       Day07
       Day08
