@@ -96,7 +96,7 @@ part2 buttons = go (Set.singleton 0) [0]
   where
     go seen [] = sum seen
     go seen values =
-      let newStates = do
+      let newStates = nubOrd do
             candidate <- step buttons values
             guard $ not $ candidate `Set.member` seen
             guard $ candidate <= 9999
